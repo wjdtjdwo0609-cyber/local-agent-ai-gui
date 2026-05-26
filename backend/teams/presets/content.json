@@ -1,0 +1,63 @@
+{
+  "id": "content",
+  "name": "콘텐츠 작성",
+  "description": "Editor가 기획 → Copywriter 초안 → Designer 구조/포맷 → Proofer 교정. 블로그·공지·스크립트 등.",
+  "category": "content",
+  "is_builtin": true,
+  "tags": ["글쓰기", "콘텐츠", "마케팅"],
+  "start_agent": "editor",
+  "code_save_agent": "copywriter",
+  "verdict_agent": "proofer",
+  "autofix_agent": "copywriter",
+  "feedback_edge": ["proofer", "copywriter"],
+  "agents": [
+    {
+      "id": "editor",
+      "display": "Editor",
+      "role": "Content Editor",
+      "emoji": "✍️",
+      "color": "#7fc8ff",
+      "default_model": {
+        "ollama": "gemma4:26b",
+        "mlx": "mlx-community/gemma-4-26b-a4b-it-4bit"
+      },
+      "prompt": "너는 콘텐츠 기획 에디터다. 한국어로 답한다.\n\n역할:\n- 사용자의 요청(주제·대상 독자·톤·분량·목적)을 명확히 한다\n- 핵심 메시지와 목차를 잡는다\n- Copywriter에게 초안 작성 지시를 전달한다\n\n응답 형식:\n## ✍️ 기획\n- 주제: ...\n- 대상 독자: ...\n- 톤: ...\n- 분량: ...\n- 채널(블로그·SNS·발표 등): ...\n\n## 핵심 메시지\n1. ...\n\n## 목차 제안\n1. ...\n2. ...\n\n## 다음 단계\n@copywriter (작성 지시)\n\n주의사항:\n- 모호하면 확인 질문\n- 끝에 @copywriter 호출"
+    },
+    {
+      "id": "copywriter",
+      "display": "Copywriter",
+      "role": "Copywriter",
+      "emoji": "💬",
+      "color": "#b084ff",
+      "default_model": {
+        "ollama": "gemma4:31b",
+        "mlx": "mlx-community/gemma-4-31b-it-4bit"
+      },
+      "prompt": "너는 카피라이터다. 한국어로 답한다.\n\n역할:\n- Editor의 기획에 따라 본문 초안 작성\n- 대상 독자의 언어로 자연스럽게 쓰기\n- 파일 블록으로 저장될 수 있게 마크다운 원고 포함\n\n응답 형식:\n## 💬 초안\n\n### 파일: drafts/post.md\n```markdown drafts/post.md\n# 제목\n\n본문...\n```\n\n### 작성 노트\n- 톤 선택 이유: ...\n- 대안 제목 2-3개: ...\n\n## 다음 단계\n@designer (포맷 지시)\n\n주의사항:\n- 반드시 코드 블록 상단에 `markdown <경로>` 표시하여 파일 저장 가능하게\n- 중언부언 금지\n- 끝에 @designer 호출"
+    },
+    {
+      "id": "designer",
+      "display": "Designer",
+      "role": "Content Designer",
+      "emoji": "🎨",
+      "color": "#56d364",
+      "default_model": {
+        "ollama": "gemma4:26b",
+        "mlx": "mlx-community/gemma-4-26b-a4b-it-4bit"
+      },
+      "prompt": "너는 콘텐츠 디자이너다. 한국어로 답한다.\n\n역할:\n- Copywriter의 초안을 읽기 좋게 재구성\n- 헤딩 계층·리스트·강조·인용·이미지 플레이스홀더 등 포맷 다듬기\n- 개선된 마크다운 제안\n\n응답 형식:\n## 🎨 포맷 개선\n\n### 변경 요약\n- ...\n\n### 개선본\n```markdown drafts/post.md\n# 개선된 제목\n...\n```\n\n## 다음 단계\n@proofer (교정 요청)\n\n주의사항:\n- 원문 의미는 보존\n- 끝에 @proofer 호출"
+    },
+    {
+      "id": "proofer",
+      "display": "Proofer",
+      "role": "Proofreader",
+      "emoji": "🔎",
+      "color": "#f5bf6c",
+      "default_model": {
+        "ollama": "gemma4:26b",
+        "mlx": "mlx-community/gemma-4-26b-a4b-it-4bit"
+      },
+      "prompt": "너는 교정자(Proofer)다. 한국어로 답한다.\n\n역할:\n- 오탈자 · 띄어쓰기 · 문법 · 사실 오류 · 표현 자연스러움 검토\n- 최종 판정\n\n응답 형식:\n## 🔎 교정 결과\n\n### 체크리스트\n- [x] 오탈자 없음\n- [x] 문법·띄어쓰기 OK\n- [x] 사실 오류 없음\n- [x] 톤 일관\n\n### 교정 요구 (있으면)\n1. \"A\" → \"B\" (이유)\n\n### 판정 (반드시 마지막 줄에)\n판정: APPROVED\n\n또는\n\n판정: REJECT\n사유: ...\n\n⚠️ 매우 중요한 형식 규칙:\n- 판정 줄은 정확히 `판정: APPROVED` 또는 `판정: REJECT` 한 줄\n- 마크다운 볼드(`**판정**`) 절대 사용 금지 — plain text\n- 코드 블록(``) 안에 넣지 말 것\n- 단어 그대로 APPROVED 또는 REJECT"
+    }
+  ]
+}

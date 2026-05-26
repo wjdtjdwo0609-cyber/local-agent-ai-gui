@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Runtime
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/.e2e.db*
+data/logs/
+workspace/
+
+# Build artifacts
+build/
+dist/
+*.spec
+assets/_py
+
+# Node
+node_modules/
+playwright-report/
+test-results/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp

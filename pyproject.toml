@@ -1,0 +1,54 @@
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["backend/tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = false
+warn_redundant_casts = true
+check_untyped_defs = true
+no_implicit_optional = true
+# strict 대상은 점진 확장
+strict_equality = true
+warn_return_any = false
+disallow_untyped_defs = false
+
+[[tool.mypy.overrides]]
+module = "backend.errors"
+disallow_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = "backend.metrics"
+disallow_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = "backend.client_pool"
+disallow_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = "backend.run_manager"
+disallow_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = "backend.app_state"
+disallow_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = "backend.logging_setup"
+disallow_untyped_defs = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+exclude = [".venv", "dist", "build", "workspace", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W"]
+ignore = [
+  "E501",  # line too long — formatter 담당
+  "B008",  # FastAPI Depends 패턴
+  "UP007", # Optional → X | None 강제 X (3.11 호환)
+]
